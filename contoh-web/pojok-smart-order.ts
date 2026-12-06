@@ -1,15 +1,5 @@
-/**
- * Pojok Smart Order: logika inti (TypeScript)
- * Lalapan Pojok TMP
- *
- * Mengikuti flowchart: pemesanan -> dapur -> pengolahan akhir hari.
- * Tanpa dependensi luar. Penyimpanan masih in-memory; saat dipasang ke
- * aplikasi, ganti Map dan array di bawah dengan database (misalnya Supabase).
- */
-
-// ---------------------------------------------------------------------------
+//Pojok Smart Order:Lalapan Pojok TMP
 // Konstanta (nilai awal, sesuaikan dengan data asli warung)
-// ---------------------------------------------------------------------------
 const CADANGAN = 0.1; // cadangan 10 persen dari prediksi pemakaian
 const MINGGU_RIWAYAT = 4; // pakai 4 hari yang sama dalam 4 minggu terakhir
 const BATAS_RAMAI = 18; // pesanan per jam, dari rata-rata
@@ -19,9 +9,7 @@ const JAM_TUTUP = 21;
 const BATAS_PROMO_PER_JAM = 5;
 const MENIT_JENDELA_PROMO = 30;
 
-// ---------------------------------------------------------------------------
 // Tipe data
-// ---------------------------------------------------------------------------
 export type StatusPesanan = "baru" | "diproses" | "siap" | "selesai";
 export type MetodeBayar = "QRIS" | "TUNAI";
 export type KategoriJam = "ramai" | "sedang" | "sepi";
@@ -108,16 +96,14 @@ export const notifierKonsol: Notifier = {
     console.log(`[NOTIFIKASI] Pesanan ${pesanan.id} (meja ${pesanan.meja}) siap`),
 };
 
-// ---------------------------------------------------------------------------
 // Fungsi bantu tanggal
-// ---------------------------------------------------------------------------
 function kunciTanggal(d: Date): string {
   const bulan = String(d.getMonth() + 1).padStart(2, "0");
   const hari = String(d.getDate()).padStart(2, "0");
   return `${d.getFullYear()}-${bulan}-${hari}`;
 }
 
-/** Hindari hasil seperti 0.1000000000000009 pada bahan berpecahan (kg, liter). */
+//Hindari hasil seperti 0.1000000000000009 pada bahan berpecahan (kg, liter).
 function bulatkan(angka: number, digit = 3): number {
   const faktor = 10 ** digit;
   return Math.round(angka * faktor) / faktor;
@@ -136,9 +122,7 @@ function hariSamaSebelumnya(target: Date, jumlah: number): string[] {
   );
 }
 
-// ---------------------------------------------------------------------------
 // Layanan utama
-// ---------------------------------------------------------------------------
 export class PojokSmartOrder {
   private menu: Map<string, Menu>;
   private resep: Map<string, Takaran[]>;
@@ -210,7 +194,7 @@ export class PojokSmartOrder {
     return bermasalah;
   }
 
-  /** Pelanggan menekan "Kirim pesanan". Pesanan masuk ke layar dapur. */
+  //Pelanggan menekan "Kirim pesanan". Pesanan masuk ke layar dapur
   buatPesanan(
     meja: string,
     item: ItemPesanan[],
@@ -241,7 +225,7 @@ export class PojokSmartOrder {
     return pesanan;
   }
 
-  /** Rata-rata lama memasak (menit) dari riwayat; pakai nilai awal bila belum ada data. */
+  //Rata-rata lama memasak (menit) dari riwayat; pakai nilai awal bila belum ada data
   rataMasakMenit(menitDefault = 10): number {
     const durasi = this.riwayat
       .filter((p) => p.waktuMulaiMasak && p.waktuSiap)
@@ -253,7 +237,7 @@ export class PojokSmartOrder {
       : menitDefault;
   }
 
-  /** Estimasi tunggu (menit) untuk pesanan yang baru masuk. */
+  //Estimasi tunggu (menit) untuk pesanan yang baru masuk.
   estimasiTunggu(menitDefault = 10): number {
     const antrean = [...this.pesananAktif.values()].filter(
       (p) => p.status === "baru" || p.status === "diproses",
@@ -264,7 +248,7 @@ export class PojokSmartOrder {
 
   // --------------------------- Modul 2: dapur -------------------------------
 
-  /** Isi kolom di layar dapur, urut dari yang paling lama menunggu. */
+  //Isi kolom di layar dapur, urut dari yang paling lama menunggu.
   daftarPesanan(status: StatusPesanan): Pesanan[] {
     return [...this.pesananAktif.values()]
       .filter((p) => p.status === status)
@@ -298,7 +282,7 @@ export class PojokSmartOrder {
     return pesanan;
   }
 
-  /** Pemilik mencatat belanja bahan. */
+  //Pemilik mencatat belanja bahan.
   tambahStok(bahanId: string, jumlah: number): void {
     const bahan = this.stok.get(bahanId);
     if (!bahan) throw new Error(`Bahan ${bahanId} tidak dikenal`);
@@ -343,12 +327,12 @@ export class PojokSmartOrder {
 
   // ----------------------- Modul 3: akhir hari ------------------------------
 
-  /** Memuat data lama, misalnya dari database saat server menyala. */
+  //Memuat data lama, misalnya dari database saat server menyala.
   muatRiwayat(data: Pesanan[]): void {
     this.riwayat.push(...data);
   }
 
-  /** Dipanggil setiap akhir hari. */
+  //Dipanggil setiap akhir hari.
   olahAkhirHari(tanggal: Date = new Date()): HasilAkhirHari {
     return {
       saranBelanja: this.hitungSaranBelanja(geserHari(tanggal, 1)),
@@ -369,7 +353,7 @@ export class PojokSmartOrder {
     return total;
   }
 
-  /** Rata-rata pemakaian hari yang sama + cadangan, dikurangi stok sekarang. */
+  //Rata-rata pemakaian hari yang sama + cadangan, dikurangi stok sekarang.
   private hitungSaranBelanja(besok: Date): SaranBelanja[] {
     const kunciHari = hariSamaSebelumnya(besok, MINGGU_RIWAYAT);
 
@@ -406,7 +390,7 @@ export class PojokSmartOrder {
     return hasil;
   }
 
-  /** Banner promo tampil saat pesanan di bawah 5 per jam selama 30 menit. */
+  //Banner promo tampil saat pesanan di bawah 5 per jam selama 30 menit.
   promoPerluTampil(promoAktif: boolean, sekarang: Date = new Date()): boolean {
     if (!promoAktif) return false;
 
@@ -420,12 +404,12 @@ export class PojokSmartOrder {
 
   // ------------------- Tambahan untuk antarmuka web -------------------------
 
-  /** Cari pesanan yang masih aktif maupun yang sudah selesai. */
+  // Cari pesanan yang masih aktif maupun yang sudah selesai.
   cariPesanan(id: string): Pesanan | undefined {
     return this.pesananAktif.get(id) ?? this.riwayat.find((p) => p.id === id);
   }
 
-  /** Jumlah pesanan di depan pesanan ini (0 = giliran berikutnya). */
+  // Jumlah pesanan di depan pesanan ini (0 = giliran berikutnya).
   posisiAntrean(id: string): number {
     const pesanan = this.pesananAktif.get(id);
     if (!pesanan) return 0;
@@ -442,7 +426,7 @@ export class PojokSmartOrder {
     return this.pesananAktif.size;
   }
 
-  /** Kondisi stok semua bahan, untuk dapur dan dasbor pemilik. */
+  // Kondisi stok semua bahan, untuk dapur dan dasbor pemilik.
   lihatStok(): InfoStok[] {
     return [...this.stok.entries()].map(([bahanId, b]) => ({
       bahanId,
@@ -452,7 +436,7 @@ export class PojokSmartOrder {
     }));
   }
 
-  /** Ringkasan penjualan dari pesanan yang masuk pada tanggal tertentu. */
+  // Ringkasan penjualan dari pesanan yang masuk pada tanggal tertentu.
   ringkasanHari(tanggal: Date = new Date()): RingkasanHari {
     const kunci = kunciTanggal(tanggal);
     const hariIni = [...this.pesananAktif.values(), ...this.riwayat].filter(

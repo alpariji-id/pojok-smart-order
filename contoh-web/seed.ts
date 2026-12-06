@@ -3,7 +3,7 @@ import { PojokSmartOrder, type Pesanan } from "./pojok-smart-order";
 
 // jumlah pesanan per jam pada hari yang sama (jam -> jumlah), hanya contoh
 const POLA_PESANAN_PER_JAM: Record<number, number> = {
-  11: 11, 12: 24, 13: 20, 15: 5, 17: 12, 18: 18, 19: 22, 20: 14,
+ 11: 11, 12: 24, 13: 20, 15: 5, 17: 12, 18: 18, 19: 22, 20: 14,
 };
 
 /** Riwayat 4 minggu terakhir pada hari yang sama dengan besok, supaya prediksi punya bahan. */

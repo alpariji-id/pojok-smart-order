@@ -150,12 +150,3 @@ PROSEDUR PromoOtomatis()
     SEMBUNYIKAN banner promo
   AKHIR JIKA
 AKHIR PROSEDUR
-
-==================================================
-CATATAN
-==================================================
-1. Sesuai flowchart, stok dikurangi saat dapur menekan "Mulai masak".
-   Kalau ingin mencegah dua pelanggan memesan bahan terakhir secara
-   bersamaan, pindahkan KurangiStok() ke saat pesanan diterima.
-2. Angka 4 minggu, cadangan 10 persen, dan batas ramai atau sepi hanyalah
-   nilai awal. Sesuaikan dengan data penjualan asli Bu Yunita.
