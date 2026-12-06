@@ -6,7 +6,7 @@ const POLA_PESANAN_PER_JAM: Record<number, number> = {
  11: 11, 12: 24, 13: 20, 15: 5, 17: 12, 18: 18, 19: 22, 20: 14,
 };
 
-/** Riwayat 4 minggu terakhir pada hari yang sama dengan besok, supaya prediksi punya bahan. */
+//Riwayat 4 minggu terakhir pada hari yang sama dengan besok, supaya prediksi punya bahan. */
 function buatRiwayatContoh(): Pesanan[] {
   const besok = new Date();
   besok.setDate(besok.getDate() + 1);
