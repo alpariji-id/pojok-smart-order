@@ -360,6 +360,6 @@ server.listen(PORT, () => {
   console.log("  QR tiap meja : /qr");
   console.log(`\n  PIN staf     : ${PIN_STAF}`);
   if (!process.env.PIN_STAF) {
-    console.log("  PERINGATAN   : ini PIN bawaan. Ganti dengan: PIN_STAF=angkaAnda npm start");
+    console.log("  PERINGATAN   : ini PIN hanya sebagai contoh.");
   }
 });
