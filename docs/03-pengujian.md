@@ -83,8 +83,3 @@ Skenario ini dijalankan dengan `npm start` dan hasilnya sesuai harapan. **Ulangi
 ## 5. Cek tipe
 
 Seluruh berkas di `src/` lolos `tsc --strict` tanpa galat. Anda bisa menjalankannya dengan `npm run typecheck` setelah `npm install`.
-
-## 6. Hal yang belum diuji
-
-- Pengujian dengan data asli Lalapan Pojok TMP (menu dan resep masih contoh).
-- Pengujian oleh pengguna sebenarnya (Bu Yunita dan karyawan). Lihat `04-validasi-mitra.md`.

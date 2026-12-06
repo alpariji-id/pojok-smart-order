@@ -13,7 +13,7 @@ Sumber data: *Laporan Survey Lalapan Pojok TMP* (survei dan wawancara langsung d
 | Alamat | Jl. Veteran, Sumberjo, Penanggungan, Kec. Klojen, Kota Malang, Jawa Timur 65145 |
 | Jenis usaha | Makanan (lalapan) |
 | Lama berjalan | Sekitar 5 tahun (sejak 2021) |
-| Tanggal survei | 6 November 2026 (sesuai Laporan Survey) |
+| Tanggal survei | 6 November 2026 |
 
 ## 2. Ringkasan wawancara
 

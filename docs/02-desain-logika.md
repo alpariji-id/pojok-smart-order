@@ -1,7 +1,5 @@
 # Desain Logika Solusi
 
-Dokumen ini menjawab Output Wajib 4 (flowchart atau pseudocode). Isinya flowchart, pseudocode tiap fungsi, dan alasan pemilihan struktur data.
-
 ## 1. Flowchart alur utama
 
 Diagram di bawah ditulis dengan Mermaid. GitHub menampilkannya otomatis. Di VS Code, pasang ekstensi *Markdown Preview Mermaid Support* lalu buka pratinjau (Ctrl+Shift+V).

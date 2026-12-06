@@ -1,7 +1,5 @@
 # Panduan Pemahaman Program
 
-Komponen "Pemahaman dan Penguasaan Individu" bernilai 25%. Setiap anggota dapat diminta menjelaskan kode, memprediksi output, menjawab pertanyaan dosen, dan **mengubah program secara langsung di VS Code**. Dokumen ini membantu belajar, tetapi yang dinilai adalah pemahaman Anda sendiri. Disarankan membuka kodenya dan mencoba semua latihan di bawah.
-
 ## 1. Peta program
 
 | Berkas | Isi | Dibaca saat ingin tahu |
