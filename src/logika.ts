@@ -1,7 +1,4 @@
 // logika.ts
-// Semua fungsi logika program. Tiap fungsi punya SATU tanggung jawab,
-// menerima data lewat parameter, dan (kebanyakan) mengembalikan hasil lewat return.
-// Fungsi di sini tidak membaca keyboard dan tidak mencetak, jadi mudah diuji.
 
 import type {
   InfoJam,
@@ -20,9 +17,7 @@ import type {
 const NAMA_HARI = ["Minggu", "Senin", "Selasa", "Rabu", "Kamis", "Jumat", "Sabtu"];
 const URUTAN_STATUS: StatusPesanan[] = ["baru", "diproses", "siap", "selesai"];
 
-// =====================================================================
 // A. Fungsi bantu: angka, tanggal, dan input
-// =====================================================================
 
 // Membulatkan ke `digit` angka di belakang koma (menghindari 0.1000000000000009)
 export function bulatkan(angka: number, digit: number): number {
@@ -72,9 +67,7 @@ export function parseAngka(
   return angka;
 }
 
-// =====================================================================
 // B. Menu, keranjang, dan stok
-// =====================================================================
 
 export function cariMenu(menuId: string, daftar: Menu[]): Menu | undefined {
   for (const menu of daftar) {
@@ -163,9 +156,7 @@ export function tambahStok(bahan: string, jumlah: number, stok: Stok): boolean {
   return true;
 }
 
-// =====================================================================
 // C. Pesanan dan antrean dapur
-// =====================================================================
 
 export function buatPesanan(
   id: number,
@@ -221,9 +212,7 @@ export function catatPenjualan(pesanan: Pesanan, tanggal: string, hari: string):
   return baris;
 }
 
-// =====================================================================
 // D. Analisis akhir hari: saran belanja, jam ramai/sepi, promo
-// =====================================================================
 
 // Mengambil riwayat pada nama hari tertentu, TANPA data tanggal `kecualiTanggal`
 // (data hari ini belum lengkap sehingga tidak dipakai untuk rata-rata).

@@ -1,9 +1,4 @@
 // uji.ts
-// Pengujian fungsi-fungsi di logika.ts dengan beberapa test case:
-// kondisi normal, kondisi batas, data tidak ditemukan, input tidak valid, dan data duplikat.
-//
-// Jalankan: npm run uji
-// Tabel markdown untuk laporan: npx tsx src/uji.ts --md
 
 import type { Penjualan, Pesanan, Resep, Stok } from "./tipe";
 import { batasMinimal, buatRiwayatContoh, buatStokAwal, daftarMenu, resepMenu } from "./data";
@@ -41,7 +36,7 @@ interface KasusUji {
   hasil: () => unknown;
 }
 
-// ----- Data bantu untuk pengujian -----
+//Data bantu untuk pengujian
 // Pesanan contoh berstatus "baru"
 function buatPesananUji(): Pesanan {
   return buatPesanan(1, "4", [{ menuId: "ayam", jumlah: 1, catatan: "" }], "TUNAI", 12);
