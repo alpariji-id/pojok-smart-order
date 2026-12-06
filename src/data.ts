@@ -80,17 +80,21 @@ export const digitBahan: Record<string, number> = {
   ati: 0,
   lalapan: 1,
   teh: 2,
+  jeruk: 1,
+  mineral: 1,
   gula: 1,
 };
 
 // Jumlah pesanan tiap jam pada satu hari contoh (jam -> jumlah)
 const pesananPerJam: Record<number, number> = {
-  17: 5,
-  18: 8,
-  19: 10,
-  20: 12,
-  21: 14,
-  22: 16,
+  11: 11,
+  12: 24,
+  13: 20,
+  15: 5,
+  17: 12,
+  18: 18,
+  19: 22,
+  20: 14,
 };
 
 // Membuat riwayat penjualan contoh untuk 4 minggu (28 hari) sebelum tanggal acuan.
