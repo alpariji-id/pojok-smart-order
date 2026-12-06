@@ -1,8 +1,4 @@
-/**
- * Demo alur lengkap Pojok Smart Order.
- * Jalankan: npx tsx demo.ts
- * Semua menu, takaran, dan angka di sini hanya contoh.
- */
+// Demo alur lengkap Pojok Smart Order.
 import { PojokSmartOrder, type Pesanan } from "./pojok-smart-order";
 
 const app = new PojokSmartOrder(

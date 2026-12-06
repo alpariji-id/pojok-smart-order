@@ -53,7 +53,7 @@ Prasyarat: [Node.js](https://nodejs.org) versi 18 atau lebih baru (cek dengan `n
 | Pemilik | `/pemilik` | Bu Yunita (perlu PIN) |
 | QR tiap meja | `/qr` | Mencetak QR untuk semua meja |
 
-**PIN bawaan adalah `1234`.** Ganti sebelum dipakai sungguhan:
+**PIN bawaan adalah `admin123`.** 
 
 ```bash
 PIN_STAF=4821 npm start          # macOS / Linux

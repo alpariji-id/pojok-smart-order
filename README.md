@@ -108,7 +108,7 @@ Pilih menu:
 │   ├── 05-panduan-git.md          Panduan Git dan GitHub
 │   ├── 06-panduan-pemahaman.md    Penjelasan kode, latihan, tanya jawab
 │   └── 07-checklist-rubrik.md     Kesesuaian dengan rubrik
-├── bonus-web/       Versi web (pengembangan tambahan, tidak wajib)
+├── contoh-web/       Versi web 
 ├── package.json
 └── tsconfig.json
 ```
@@ -130,4 +130,4 @@ Daftar batasan masalah lengkap ada di `docs/01-analisis-kebutuhan.md`.
 
 ## Versi web (tambahan)
 
-Folder `bonus-web/` berisi versi berbasis web (halaman pelanggan, layar dapur, dan dasbor pemilik) yang memakai logika serupa. Versi ini bukan bagian utama proyek. Petunjuk menjalankannya ada di `bonus-web/README.md`.
+Folder `contoh-web/` berisi versi berbasis web (halaman pelanggan, layar dapur, dan dasbor pemilik) yang memakai logika serupa. Versi ini bukan bagian utama proyek. Petunjuk menjalankannya ada di `contoh-web/README.md`.
