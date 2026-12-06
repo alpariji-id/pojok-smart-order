@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>QR tiap meja · Lalapan Pojok TMP</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;700;800&amp;display=swap">
+<link rel="stylesheet" href="/gaya.css">
+</head>
+<body>
+<header class="bilah-merek tanpa-cetak">
+  <span class="logo-merek"><img src="/logo.png" alt="Logo Lalapan Pojok TMP" width="49" height="49"></span>
+  <span class="nama-merek">Pojok Smart Order<span>Lalapan Pojok TMP</span></span>
+</header>
+<main class="lebar">
+  <header class="bar-atas tanpa-cetak">
+    <div>
+      <h1>QR tiap meja</h1>
+      <p class="redup">Cetak halaman ini (Ctrl+P), gunting, lalu tempel satu QR di tiap meja.</p>
+    </div>
+    <button class="tombol" type="button" id="btn-cetak">Cetak</button>
+  </header>
+
+  <p id="peringatan-alamat" class="info tanpa-cetak" hidden>
+    Halaman ini dibuka lewat "localhost", jadi QR hanya berlaku di komputer ini. Buka lewat alamat jaringan
+    (mis. http://192.168.x.x:3000/qr, alamatnya tertulis di terminal saat server dinyalakan) agar QR bisa dipindai HP.
+  </p>
+  <p id="peringatan-qr" class="galat tanpa-cetak" hidden>
+    Pembuat QR gagal dimuat (perlu internet). Tautan tiap meja tetap tertulis di bawah dan bisa dibuatkan QR lewat situs pembuat QR mana pun.
+  </p>
+
+  <div class="form-baris tanpa-cetak">
+    <label for="jumlah-meja">Jumlah meja (1 sampai 50)</label>
+    <input id="jumlah-meja" type="number" min="1" max="50" value="10">
+  </div>
+
+  <div id="grid-qr" class="grid-qr"></div>
+</main>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/motion@11.11.13/dist/motion.js"></script>
+<script src="/umum.js"></script>
+<script src="/qr.js"></script>
+</body>
+</html>

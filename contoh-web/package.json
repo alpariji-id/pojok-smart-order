@@ -1,0 +1,18 @@
+{
+  "name": "pojok-smart-order",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Sistem pemesanan berbasis QR untuk Lalapan Pojok TMP",
+  "scripts": {
+    "start": "tsx server.ts",
+    "dev": "tsx watch server.ts",
+    "demo": "tsx demo.ts",
+    "typecheck": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "tsx": "^4.19.0",
+    "typescript": "^5.6.0"
+  }
+}

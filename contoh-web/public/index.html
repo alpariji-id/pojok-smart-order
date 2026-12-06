@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pesan · Lalapan Pojok TMP</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;700;800&amp;display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/lenis@1.3.27/dist/lenis.css">
+<link rel="stylesheet" href="/gaya.css">
+</head>
+<body>
+<main class="wadah">
+
+<header class="kepala">
+  <div><span class="chip" id="chip-meja">Meja</span> <span class="redup">Jl. Veteran, Malang</span></div>
+  <h1>Lalapan Pojok TMP</h1>
+  <p class="redup" id="tagline">Pilih menu, dapur langsung menerima pesananmu.</p>
+</header>
+
+<div id="banner-promo" class="info" hidden></div>
+<p id="galat" class="galat" role="alert" hidden></p>
+
+<section id="layar-menu" aria-label="Daftar menu">
+  <ul id="daftar-menu" class="daftar"></ul>
+</section>
+
+<section id="layar-keranjang" aria-label="Keranjang" hidden>
+  <h2>Keranjang</h2>
+  <div class="kartu">
+    <ul id="daftar-keranjang" class="daftar"></ul>
+  </div>
+
+  <div class="form-baris">
+    <label for="meja">Nomor meja</label>
+    <input id="meja" type="text" inputmode="numeric" maxlength="10" autocomplete="off">
+  </div>
+
+  <fieldset class="form-baris tanpa-bingkai">
+    <legend><label>Pembayaran</label></legend>
+    <label class="opsi-bayar"><input type="radio" name="bayar" value="QRIS" checked> <span>QRIS <span class="redup">(simulasi di mode demo)</span></span></label>
+    <label class="opsi-bayar"><input type="radio" name="bayar" value="TUNAI"> <span>Bayar tunai di kasir</span></label>
+  </fieldset>
+
+  <div class="total-baris"><span>Total</span><strong id="total">Rp 0</strong></div>
+  <div class="aksi-ganda">
+    <button class="tombol" id="btn-kirim" type="button">Kirim pesanan ke dapur</button>
+    <button class="tombol garis" id="btn-kembali" type="button">Kembali ke menu</button>
+  </div>
+</section>
+
+<section id="layar-status" aria-label="Status pesanan" hidden>
+  <div class="baris-atas">
+    <h2 id="judul-status">Pesanan</h2>
+    <span class="chip" id="chip-status-meja"></span>
+  </div>
+  <div id="kartu-status" class="kartu-status baru" aria-live="polite">
+    <h2 id="status-judul">Memuat…</h2>
+    <p id="status-rinci"></p>
+  </div>
+  <ol id="linimasa" class="linimasa"></ol>
+  <div class="kartu">
+    <h2>Ringkasan pesanan</h2>
+    <div id="ringkasan"></div>
+  </div>
+  <p class="redup" id="catatan-notifikasi">Halaman ini diperbarui otomatis setiap beberapa detik.</p>
+  <button class="tombol garis blok" id="btn-pesan-lagi" type="button" hidden>Pesan lagi</button>
+</section>
+
+</main>
+
+<div class="bar-bawah" id="bar-keranjang" hidden>
+  <button class="tombol blok" id="btn-lihat-keranjang" type="button"></button>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.3.27/dist/lenis.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/motion@11.11.13/dist/motion.js"></script>
+<script src="/umum.js"></script>
+<script src="/pelanggan.js"></script>
+</body>
+</html>

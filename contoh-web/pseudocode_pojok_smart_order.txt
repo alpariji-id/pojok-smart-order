@@ -1,0 +1,161 @@
+PSEUDOCODE POJOK SMART ORDER
+Lalapan Pojok TMP
+Mengikuti flowchart lengkap: pemesanan, dapur, lalu pengolahan akhir hari.
+
+==================================================
+KAMUS DATA
+==================================================
+menu[]       : id, nama, harga, tersedia (benar/salah)
+resep[menu]  : daftar (bahan, takaran per porsi)
+stok[bahan]  : jumlah, batas_minimal
+pesanan      : id, meja, daftar_item (menu, jumlah, catatan),
+               metode_bayar, status, waktu_masuk, waktu_siap
+riwayat[]    : tanggal, jam, menu, jumlah, bahan_terpakai
+
+Status pesanan: "baru" -> "diproses" -> "siap" -> "selesai"
+
+==================================================
+MODUL 1: PEMESANAN PELANGGAN
+==================================================
+PROSEDUR PesanMenu(meja)
+  keranjang <- kosong
+  BUKA halaman menu dari QR meja
+
+  ULANGI
+    TAMPILKAN semua menu
+    pelanggan memilih menu, jumlah, dan catatan
+
+    JIKA CekStok(menu, jumlah) = salah MAKA
+      TAMPILKAN "Menu habis" dan saran menu lain
+    SELAIN ITU
+      TAMBAHKAN (menu, jumlah, catatan) ke keranjang
+    AKHIR JIKA
+  SAMPAI pelanggan menekan "Kirim pesanan"
+
+  TAMPILKAN pilihan bayar: QRIS atau tunai
+  pesanan <- BuatPesanan(meja, keranjang, metode_bayar)
+
+  JIKA metode_bayar = "QRIS" MAKA
+    TUNGGU konfirmasi pembayaran
+  AKHIR JIKA
+
+  pesanan.status <- "baru"
+  SIMPAN pesanan
+  KIRIM pesanan ke layar dapur
+  TAMPILKAN halaman status pesanan beserta EstimasiTunggu()
+AKHIR PROSEDUR
+
+FUNGSI CekStok(menu, jumlah) : boolean
+  UNTUK SETIAP (bahan, takaran) DALAM resep[menu]
+    JIKA stok[bahan].jumlah < takaran x jumlah MAKA
+      KEMBALIKAN salah
+    AKHIR JIKA
+  AKHIR UNTUK
+  KEMBALIKAN benar
+AKHIR FUNGSI
+
+FUNGSI EstimasiTunggu() : menit
+  antrean <- HITUNG pesanan dengan status "baru" atau "diproses"
+  rata_masak <- RATA-RATA (waktu_siap - waktu_masuk) pesanan hari ini
+  KEMBALIKAN antrean x rata_masak
+AKHIR FUNGSI
+
+==================================================
+MODUL 2: DAPUR
+==================================================
+PROSEDUR ProsesDapur(pesanan)
+  TAMPILKAN pesanan di kolom "Baru" lengkap dengan catatan
+
+  KETIKA koki menekan "Mulai masak"
+    pesanan.status <- "diproses"
+    KurangiStok(pesanan)
+  AKHIR KETIKA
+
+  KETIKA koki menekan "Tandai siap"
+    pesanan.status <- "siap"
+    pesanan.waktu_siap <- WAKTU SEKARANG
+    KIRIM notifikasi "Pesanan siap" ke HP pelanggan
+  AKHIR KETIKA
+
+  KETIKA pesanan diantar ke meja
+    pesanan.status <- "selesai"
+    CatatRiwayat(pesanan)
+  AKHIR KETIKA
+AKHIR PROSEDUR
+
+PROSEDUR KurangiStok(pesanan)
+  UNTUK SETIAP item DALAM pesanan.daftar_item
+    UNTUK SETIAP (bahan, takaran) DALAM resep[item.menu]
+      stok[bahan].jumlah <- stok[bahan].jumlah - (takaran x item.jumlah)
+
+      JIKA stok[bahan].jumlah <= stok[bahan].batas_minimal MAKA
+        KIRIM peringatan "Stok menipis" ke pemilik
+      AKHIR JIKA
+    AKHIR UNTUK
+
+    JIKA CekStok(item.menu, 1) = salah MAKA
+      menu[item.menu].tersedia <- salah
+    AKHIR JIKA
+  AKHIR UNTUK
+AKHIR PROSEDUR
+
+PROSEDUR CatatRiwayat(pesanan)
+  UNTUK SETIAP item DALAM pesanan.daftar_item
+    TAMBAHKAN ke riwayat: tanggal, jam masuk, item.menu, item.jumlah
+  AKHIR UNTUK
+AKHIR PROSEDUR
+
+==================================================
+MODUL 3: PENGOLAHAN AKHIR HARI
+==================================================
+KONSTANTA
+  CADANGAN <- 10 persen
+  BATAS_RAMAI <- 18 pesanan per jam
+  BATAS_SEPI <- 6 pesanan per jam
+
+PROSEDUR OlahAkhirHari(tanggal)
+  besok <- tanggal + 1 hari
+  hari_besok <- NamaHari(besok)
+
+  { 1. Prediksi stok dan saran belanja }
+  UNTUK SETIAP bahan DALAM stok
+    data <- pemakaian bahan pada 4 hari_besok terakhir
+    prediksi <- RATA-RATA(data) x (1 + CADANGAN)
+    saran_belanja <- MAKSIMUM(0, prediksi - stok[bahan].jumlah)
+    SIMPAN (bahan, prediksi, saran_belanja)
+  AKHIR UNTUK
+
+  { 2. Jam ramai dan sepi }
+  UNTUK jam <- 10 SAMPAI 21
+    rata_pesanan[jam] <- RATA-RATA pesanan pada jam itu, 4 minggu terakhir
+
+    JIKA rata_pesanan[jam] >= BATAS_RAMAI MAKA
+      kategori[jam] <- "ramai"
+    SELAIN ITU JIKA rata_pesanan[jam] <= BATAS_SEPI MAKA
+      kategori[jam] <- "sepi"
+    SELAIN ITU
+      kategori[jam] <- "sedang"
+    AKHIR JIKA
+  AKHIR UNTUK
+
+  TAMPILKAN saran belanja, grafik jam ramai dan sepi, serta rekap penjualan
+  ke dasbor pemilik
+AKHIR PROSEDUR
+
+PROSEDUR PromoOtomatis()
+  { dijalankan berkala selama jam buka }
+  JIKA promo_aktif = benar DAN pesanan per jam < 5 selama 30 menit MAKA
+    TAMPILKAN banner promo di menu pelanggan
+  SELAIN ITU
+    SEMBUNYIKAN banner promo
+  AKHIR JIKA
+AKHIR PROSEDUR
+
+==================================================
+CATATAN
+==================================================
+1. Sesuai flowchart, stok dikurangi saat dapur menekan "Mulai masak".
+   Kalau ingin mencegah dua pelanggan memesan bahan terakhir secara
+   bersamaan, pindahkan KurangiStok() ke saat pesanan diterima.
+2. Angka 4 minggu, cadangan 10 persen, dan batas ramai atau sepi hanyalah
+   nilai awal. Sesuaikan dengan data penjualan asli Bu Yunita.

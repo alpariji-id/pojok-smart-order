@@ -1,0 +1,17 @@
+{
+  "name": "pojok-smart-order",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Program terminal (CLI) untuk pesanan, stok, dan analisis penjualan Lalapan Pojok TMP",
+  "scripts": {
+    "start": "tsx src/main.ts",
+    "uji": "tsx src/uji.ts",
+    "typecheck": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "tsx": "^4.19.0",
+    "typescript": "^5.6.0"
+  }
+}

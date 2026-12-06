@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dasbor pemilik · Lalapan Pojok TMP</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;700;800&amp;display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/lenis@1.3.27/dist/lenis.css">
+<link rel="stylesheet" href="/gaya.css">
+</head>
+<body>
+<header class="bilah-merek">
+ <span class="logo-merek"><img src="/logo.png" alt="Logo Lalapan Pojok TMP" width="49" height="49"></span>
+  <span class="nama-merek">Pojok Smart Order<span>Lalapan Pojok TMP</span></span>
+</header>
+<main class="lebar">
+
+<header class="bar-atas">
+  <div>
+    <h1>Dasbor pemilik</h1>
+    <p class="redup">Lalapan Pojok TMP · riwayat 4 minggu di sini masih data contoh</p>
+  </div>
+</header>
+
+<p id="galat" class="galat" role="alert" hidden></p>
+
+<section id="gerbang" class="kartu gerbang" hidden>
+  <h2>Masukkan PIN staf</h2>
+  <form id="form-pin">
+    <label for="pin">PIN</label>
+    <input id="pin" type="password" inputmode="numeric" autocomplete="off">
+    <button class="tombol" type="submit">Masuk</button>
+    <p id="galat-pin" class="galat-kecil" role="alert"></p>
+  </form>
+</section>
+
+<div id="isi" hidden>
+
+  <section class="kpi-baris" aria-label="Ringkasan hari ini">
+    <article class="kartu kpi">
+      <span class="redup">Penjualan hari ini</span>
+      <span class="angka" id="kpi-penjualan">Rp 0</span>
+      <span class="redup" id="kpi-penjualan-sub"></span>
+    </article>
+    <article class="kartu kpi">
+      <span class="redup">Pesanan hari ini</span>
+      <span class="angka" id="kpi-pesanan">0</span>
+      <span class="redup">Dihitung dari pesanan yang masuk</span>
+    </article>
+    <article class="kartu kpi">
+      <span class="redup">Rata-rata waktu tunggu</span>
+      <span class="angka" id="kpi-tunggu">-</span>
+      <span class="redup">Pesanan masuk sampai siap</span>
+    </article>
+    <article class="kartu kpi">
+      <span class="redup">Menu terlaris</span>
+      <span class="angka" id="kpi-terlaris">-</span>
+      <span class="redup" id="kpi-terlaris-sub"></span>
+    </article>
+  </section>
+
+  <div class="dua-kolom">
+    <section class="kartu">
+      <h2>Jam ramai dan sepi</h2>
+      <p class="redup">Rata-rata pesanan per jam, 4 minggu terakhir</p>
+      <div id="grafik-jam" class="area-batang" role="img" aria-label="Grafik batang rata-rata pesanan per jam, rinciannya ada di teks di bawah grafik"></div>
+      <ul class="legenda">
+        <li><span class="kotak ramai"></span>Ramai</li>
+        <li><span class="kotak sedang"></span>Sedang</li>
+        <li><span class="kotak sepi"></span>Sepi</li>
+        <li>Angka bawah: jam (WIB)</li>
+      </ul>
+      <p id="ringkas-jam" class="info"></p>
+    </section>
+
+    <section class="kartu">
+      <h2>Stok dan saran belanja besok</h2>
+      <p class="redup">Prediksi: rata-rata pemakaian hari yang sama dalam 4 minggu terakhir, ditambah cadangan 10%</p>
+      <div class="gulir">
+        <table class="tabel">
+          <thead>
+            <tr><th scope="col">Bahan</th><th scope="col">Stok</th><th scope="col">Prediksi pakai</th><th scope="col">Saran belanja</th><th scope="col">Status</th></tr>
+          </thead>
+          <tbody id="isi-stok"></tbody>
+        </table>
+      </div>
+    </section>
+  </div>
+
+  <div class="dua-kolom">
+    <section class="kartu">
+      <h2>Promo saat sepi</h2>
+      <p class="redup">Banner muncul di menu pelanggan jika pesanan di bawah 5 per jam selama 30 menit.</p>
+      <form id="form-promo" class="form-baris">
+        <label class="centang"><input type="checkbox" id="promo-aktif"> <span>Aktifkan promo otomatis</span></label>
+        <label for="promo-teks">Teks promo</label>
+        <input id="promo-teks" type="text" maxlength="80" placeholder="Tulis promo yang ingin ditampilkan">
+        <button class="tombol" type="submit">Simpan promo</button>
+        <p class="status-form" id="promo-status" role="status"></p>
+      </form>
+    </section>
+
+    <section class="kartu">
+      <h2>Catat belanja bahan</h2>
+      <p class="redup">Tambahkan stok setelah belanja. Menu yang bahannya sudah ada otomatis tersedia lagi.</p>
+      <form id="form-belanja" class="form-baris">
+        <label for="belanja-bahan">Bahan</label>
+        <select id="belanja-bahan"></select>
+        <label for="belanja-jumlah">Jumlah ditambah</label>
+        <input id="belanja-jumlah" type="number" min="0" step="any" inputmode="decimal">
+        <button class="tombol" type="submit">Tambah stok</button>
+        <p class="status-form" id="belanja-status" role="status"></p>
+      </form>
+    </section>
+  </div>
+
+</div>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.3.27/dist/lenis.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/motion@11.11.13/dist/motion.js"></script>
+<script src="/umum.js"></script>
+<script src="/pemilik.js"></script>
+</body>
+</html>
