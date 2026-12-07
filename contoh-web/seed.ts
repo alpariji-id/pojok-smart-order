@@ -56,12 +56,12 @@ export function buatAplikasi(): PojokSmartOrder {
     {
       ayam: { jumlah: 30, batasMinimal: 5 },
       lele: { jumlah: 12, batasMinimal: 5 },
-      ati: { jumlah: 8, batasMinimal: 3 }, // sengaja habis, untuk contoh menu "Habis"
+      ati: { jumlah: 8, batasMinimal: 3 }, 
       lalapan: { jumlah: 3, batasMinimal: 0.5 },
       teh: { jumlah: 0.5, batasMinimal: 0.1 },
       gula: { jumlah: 1, batasMinimal: 0.2 },
-      jeruk: { jumlah: 20, batasMinimal: 3 },   // ← contoh bahan baru
-      mineral: { jumlah: 15, batasMinimal: 3 },
+      jeruk: { jumlah: 20, batasMinimal: 3 },  
+      mineral: { jumlah: 0, batasMinimal: 3 },
     },
   );
   app.muatRiwayat(buatRiwayatContoh());
